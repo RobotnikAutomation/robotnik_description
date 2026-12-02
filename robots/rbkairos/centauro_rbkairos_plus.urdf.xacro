@@ -8,6 +8,8 @@
     filename="$(find robotnik_description)/urdf/arms/ur_macro.urdf.xacro" />
   <xacro:include
     filename="$(find robotnik_description)/urdf/structures/tools/onrobot_sander_photoneo_motioncam.urdf.xacro" />
+  <!-- <xacro:include
+    filename="/home/robot/teleop_ws/src/centauro_packages_kairos/urdf/robotnik_description/urdf/structures/tools/onrobot_sander_photoneo_motioncam.urdf.xacro" /> -->
   <xacro:include
     filename="$(find robotnik_sensors)/urdf/all_sensors.urdf.xacro" />
 

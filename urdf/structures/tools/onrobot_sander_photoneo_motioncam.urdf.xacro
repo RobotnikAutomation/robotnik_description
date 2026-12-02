@@ -112,6 +112,18 @@
     </joint>
     <link name="${prefix}photoneo_motioncam_link" />
 
+    <!-- Match the frame ID used by the PhoXi driver. -->
+    <joint
+      name="${prefix}phoxi_sensor_joint"
+      type="fixed">
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <parent link="${prefix}photoneo_motioncam_link" />
+      <child link="phoxi_sensor" />
+    </joint>
+    <link name="phoxi_sensor" />
+
     <!-- photoneo_motioncam depth joints and links -->
     <joint
       name="${prefix}photoneo_motioncam_depth_joint"
