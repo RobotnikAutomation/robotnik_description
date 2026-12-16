@@ -71,6 +71,7 @@ The `robots` folder contains a folder for each robot type:
  - rbtheron
  - rbvogui
  - rbvogui_xl
+ - rbvogui_6w
  - rbwatcher
 
 Inside each robot type folder, there may exist several versions.

@@ -1,0 +1,108 @@
+<?xml version="1.0" ?>
+<robot
+  name="wheel"
+  xmlns:xacro="http://wiki.ros.org/xacro"
+  xmlns:gz="http://gazebosim.org/schema">
+  <!-- Used by rbvogui_6w_body to place the base_footprint -->
+  <xacro:property
+    name="wheel_radius"
+    value="0.1165" />
+
+  <xacro:macro
+    name="cylinder_inertia"
+    params="m r h">
+    <inertia
+      ixx="${m*(3*r*r+h*h)/12}"
+      ixy="0"
+      ixz="0"
+      iyy="${m*r*r/2}"
+      iyz="0"
+      izz="${m*(3*r*r+h*h)/12}" />
+  </xacro:macro>
+
+  <xacro:macro
+    name="rubber_wheel_233"
+    params="prefix parent *origin reflect hq rubber_wheel_radius:=0.1165 rubber_wheel_width:=0.142 rubber_wheel_mass:=5.0">
+    <!--WHEEL TIRE -->
+    <joint
+      name="${prefix}wheel_joint"
+      type="continuous">
+      <parent link="${parent}" />
+      <child link="${prefix}wheel" />
+      <xacro:insert_block name="origin" />
+      <axis xyz="0 1 0" />
+      <limit
+        effort="100"
+        velocity="100" />
+      <joint_properties
+        damping="0.5"
+        friction="2.0" />
+    </joint>
+
+    <link name="${prefix}wheel">
+      <visual>
+        <!-- HIGH RESOLUTION WHEELS -->
+        <xacro:if value="${hq}">
+          <xacro:unless value="${reflect}">
+            <origin
+              xyz="0 0 0"
+              rpy="0 0 0" />
+          </xacro:unless>
+          <xacro:if value="${reflect}">
+            <origin
+              xyz="0 0 0"
+              rpy="${pi} 0 0" />
+          </xacro:if>
+          <geometry>
+            <mesh
+              filename="package://robotnik_description/meshes/wheels/rubber_wheel/wheel_sxl.stl" />
+          </geometry>
+          <material name="dark_gray">
+            <color rgba="0.25 0.25 0.25 1" />
+          </material>
+        </xacro:if>
+        <!-- LOW RESOLUTION WHEELS -->
+        <xacro:unless value="${hq}">
+          <origin
+            xyz="0 0 0"
+            rpy="${pi/2} 0 0" />
+          <geometry>
+            <cylinder
+              length="${rubber_wheel_width}"
+              radius="${rubber_wheel_radius}" />
+          </geometry>
+        </xacro:unless>
+      </visual>
+
+      <collision>
+        <origin
+          xyz="0 0 0"
+          rpy="${pi/2} 0 0" />
+        <geometry>
+          <sphere radius="${rubber_wheel_radius}" />
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="${rubber_wheel_mass}" />
+        <origin xyz="0 0 0" />
+        <xacro:cylinder_inertia
+          m="${rubber_wheel_mass}"
+          r="${rubber_wheel_radius}"
+          h="${rubber_wheel_width}" />
+      </inertial>
+    </link>
+
+    <gazebo reference="${prefix}wheel">
+      <mu1>0.9</mu1>
+      <mu2>0.5</mu2>
+      <fdir1
+        gz:expressed_in="$(arg prefix)base_footprint">0 1 0</fdir1>
+      <kp>2.75e9</kp>
+      <kd>8.25e1</kd>
+      <maxVel>0.1</maxVel>
+      <minDepth>0.003</minDepth>
+      <slip1>0.05</slip1>
+      <slip2>0.05</slip2>
+    </gazebo>
+  </xacro:macro>
+</robot>

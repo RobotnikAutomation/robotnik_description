@@ -1,0 +1,102 @@
+<?xml version="1.0" ?>
+<robot
+  name="rbvogui_6w_base"
+  xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include
+    filename="$(find robotnik_description)/urdf/inertia.urdf.xacro" />
+  <xacro:include
+    filename="$(find robotnik_description)/urdf/wheels/rubber_wheel/rubber_wheel_233.urdf.xacro" />
+  <xacro:include
+    filename="$(find robotnik_description)/urdf/bodies/rbvogui_6w/rbvogui_6w_body.urdf.xacro" />
+  <xacro:include
+    filename="$(find robotnik_description)/simulators/gazebo_ignition/rbvogui_6w/rbvogui_6w_control.urdf.xacro" />
+
+  <!-- WHEELS PROPERTIES -->
+  <!-- The middle axle is at the center of the robot (x = 0) -->
+  <xacro:property
+    name="wheel_offset_x"
+    value="0.447" />
+  <xacro:property
+    name="wheel_offset_y"
+    value="0.3415" />
+  <xacro:property
+    name="wheel_offset_z"
+    value="0.0" />
+
+  <xacro:macro
+    name="rbvogui_6w"
+    params="
+      prefix:=robot_
+      gazebo_ignition:=false
+      namespace:=''
+      ">
+    <xacro:property
+      name="hq"
+      value="true" />
+    <xacro:rbvogui_6w_body
+      prefix="${prefix}"
+      hq="${hq}" />
+
+    <!-- WHEELS -->
+    <xacro:rubber_wheel_233
+      prefix="${prefix}front_right_"
+      parent="${prefix}base_link"
+      reflect="false"
+      hq="${hq}">
+      <origin
+        xyz="${wheel_offset_x} -${wheel_offset_y} ${wheel_offset_z}"
+        rpy="0 0 0" />
+    </xacro:rubber_wheel_233>
+    <xacro:rubber_wheel_233
+      prefix="${prefix}front_left_"
+      parent="${prefix}base_link"
+      reflect="true"
+      hq="${hq}">
+      <origin
+        xyz="${wheel_offset_x} ${wheel_offset_y} ${wheel_offset_z}"
+        rpy="0 0 0" />
+    </xacro:rubber_wheel_233>
+    <xacro:rubber_wheel_233
+      prefix="${prefix}middle_right_"
+      parent="${prefix}base_link"
+      reflect="false"
+      hq="${hq}">
+      <origin
+        xyz="0 -${wheel_offset_y} ${wheel_offset_z}"
+        rpy="0 0 0" />
+    </xacro:rubber_wheel_233>
+    <xacro:rubber_wheel_233
+      prefix="${prefix}middle_left_"
+      parent="${prefix}base_link"
+      reflect="true"
+      hq="${hq}">
+      <origin
+        xyz="0 ${wheel_offset_y} ${wheel_offset_z}"
+        rpy="0 0 0" />
+    </xacro:rubber_wheel_233>
+    <xacro:rubber_wheel_233
+      prefix="${prefix}back_right_"
+      parent="${prefix}base_link"
+      reflect="false"
+      hq="${hq}">
+      <origin
+        xyz="-${wheel_offset_x} -${wheel_offset_y} ${wheel_offset_z}"
+        rpy="0 0 0" />
+    </xacro:rubber_wheel_233>
+    <xacro:rubber_wheel_233
+      prefix="${prefix}back_left_"
+      parent="${prefix}base_link"
+      reflect="true"
+      hq="${hq}">
+      <origin
+        xyz="-${wheel_offset_x} ${wheel_offset_y} ${wheel_offset_z}"
+        rpy="0 0 0" />
+    </xacro:rubber_wheel_233>
+
+    <xacro:if value="$(arg gazebo_ignition)">
+      <xacro:rbvogui_6w_gz_ignition_control
+        namespace="${namespace}"
+        prefix="${prefix}" />
+    </xacro:if>
+  </xacro:macro>
+</robot>

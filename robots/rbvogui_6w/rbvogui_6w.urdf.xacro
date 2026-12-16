@@ -1,0 +1,63 @@
+<?xml version="1.0" ?>
+<robot
+  name="rbvogui_6w"
+  xmlns:xacro="http://wiki.ros.org/xacro">
+  <xacro:include
+    filename="$(find robotnik_description)/urdf/bases/rbvogui_6w/rbvogui_6w_base.urdf.xacro" />
+  <xacro:include
+    filename="$(find robotnik_sensors)/urdf/all_sensors.urdf.xacro" />
+
+  <!-- ARGUMENTS -->
+  <xacro:arg
+    name="namespace"
+    default="robot" />
+  <xacro:arg
+    name="prefix"
+    default="" />
+  <xacro:arg
+    name="gazebo_ignition"
+    default="false" />
+
+  <!-- RB-VOGUI 6W -->
+  <xacro:rbvogui_6w
+    prefix="$(arg prefix)"
+    gazebo_ignition="$(arg gazebo_ignition)"
+    namespace="$(arg namespace)" />
+
+  <!-- IMU -->
+  <xacro:sensor_vectornav
+    frame_prefix="$(arg prefix)imu_"
+    parent="$(arg prefix)chassis_link"
+    node_namespace="$(arg namespace)"
+    gazebo_ignition="$(arg gazebo_ignition)">
+    <origin
+      xyz="0.3 -0.3 0.0725"
+      rpy="0 0 0" />
+  </xacro:sensor_vectornav>
+
+  <!-- LASERS -->
+  <xacro:sensor_sick_tim551
+    frame_prefix="$(arg prefix)front_laser_"
+    parent="$(arg prefix)chassis_link"
+    node_namespace="$(arg namespace)"
+    node_name="front_laser"
+    gazebo_ignition="$(arg gazebo_ignition)"
+    min_angle="${-pi/2}"
+    max_angle="${pi/2}">
+    <origin
+      xyz="0.53 0.0 -0.0245"
+      rpy="${pi} 0 0" />
+  </xacro:sensor_sick_tim551>
+
+  <!-- CAMERAS -->
+  <xacro:sensor_orbbec_astra
+    frame_prefix="$(arg prefix)front_rgbd_camera_"
+    parent="$(arg prefix)chassis_link"
+    node_namespace="$(arg namespace)"
+    node_name="front_camera"
+    gazebo_ignition="$(arg gazebo_ignition)">
+    <origin
+      xyz="0.46462 0.0 0.18258"
+      rpy="0 0 0" />
+  </xacro:sensor_orbbec_astra>
+</robot>
