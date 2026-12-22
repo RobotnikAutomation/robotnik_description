@@ -5,6 +5,7 @@ Changelog for package robotnik_description
 Unreleased
 ------------------
 * Standardize docking contact link naming across robot bodies.
+* Reduce the maximum angle of the RB-Theron lasers so that they do not see the chassis.
 
 2.2.0 (2025-11-28)
 ----------
